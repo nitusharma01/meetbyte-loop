@@ -2,6 +2,7 @@ from fastapi.testclient import TestClient
 from app.main import app
 from app.database import SessionLocal
 from app.models import User
+import uuid
 
 client = TestClient(app)
 
@@ -11,7 +12,7 @@ def test_register_user():
         "/api/auth/register",
         json={
             "username": "Nitu",
-            "email": "nitu_final@gmail.com",
+            "email": f"nitu_{uuid.uuid4().hex}@gmail.com",
             "password": "Test@123"
         }
     )
@@ -22,7 +23,7 @@ def test_register_user():
 def test_register_duplicate_email():
     user_data = {
         "username": "TestUser",
-        "email": "nitu_duplicate_final@gmail.com",
+        "email": f"test_{uuid.uuid4().hex}@gmail.com",
         "password": "Test@123"
     }
 

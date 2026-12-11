@@ -83,3 +83,29 @@ def test_booking_more_than_available_seats():
     )
 
     assert response.status_code == 400
+
+def test_cancel_booking():
+    headers, event_id = setup_booking_data(seats=10)
+
+    response = client.post(
+        "/api/bookings/",
+        json={"event_id": event_id, "tickets": 2},
+        headers=headers
+    )
+
+    booking_id = response.json()["id"]
+
+    cancel_response = client.delete(
+        f"/api/bookings/{booking_id}",
+        headers=headers
+    )
+
+    assert cancel_response.status_code == 200
+    assert cancel_response.json()["status"] == "cancelled"
+
+    event_response = client.get(
+        f"/api/events/{event_id}",
+        headers=headers
+    )
+
+    assert event_response.json()["available_seats"] == 10

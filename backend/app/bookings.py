@@ -69,3 +69,32 @@ def create_booking(
         "total_price": booking.total_price,
         "status": booking.status
     }
+
+@router.delete("/{booking_id}")
+def cancel_booking(
+    booking_id: int,
+    db: Session = Depends(get_db),
+    current_user=Depends(get_current_user)
+):
+    booking = db.query(Booking).filter(
+        Booking.id == booking_id,
+        Booking.user_id == current_user.id
+    ).first()
+
+    if not booking:
+        raise HTTPException(status_code=404, detail="Booking not found")
+
+    if booking.status == "cancelled":
+        raise HTTPException(status_code=400, detail="Booking already cancelled")
+
+    event = db.query(Event).filter(Event.id == booking.event_id).first()
+
+    booking.status = "cancelled"
+    event.available_seats += booking.tickets
+
+    db.commit()
+
+    return {
+        "message": "Booking cancelled successfully",
+        "status": booking.status
+    }

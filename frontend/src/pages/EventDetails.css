@@ -1,0 +1,78 @@
+.event-details-page {
+  padding: 70px 7%;
+  min-height: 600px;
+  background: #f8fafc;
+}
+
+.event-details-card {
+  max-width: 850px;
+  margin: auto;
+  padding: 40px;
+  background: white;
+  border-radius: 15px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+}
+
+.detail-category {
+  display: inline-block;
+  background: #dcfce7;
+  color: #15803d;
+  padding: 9px 15px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.event-details-card h1 {
+  font-size: 34px;
+  margin: 22px 0;
+  color: #0f172a;
+}
+
+.event-info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 30px 0;
+  color: #475569;
+}
+
+.event-booking-area {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 25px;
+}
+
+.event-booking-area h2 {
+  color: #16a34a;
+}
+
+.book-now-btn {
+  background: #16a34a;
+  color: white;
+  padding: 13px 25px;
+  border-radius: 7px;
+  font-weight: 600;
+}
+
+.book-now-btn:hover {
+  background: #15803d;
+}
+
+.event-not-found {
+  text-align: center;
+  padding: 100px 20px;
+}
+
+@media (max-width: 600px) {
+  .event-details-card {
+    padding: 25px;
+  }
+
+  .event-details-card h1 {
+    font-size: 26px;
+  }
+}

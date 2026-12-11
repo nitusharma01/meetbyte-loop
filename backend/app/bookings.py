@@ -1,0 +1,71 @@
+from fastapi import APIRouter, Depends, HTTPException
+from sqlalchemy.orm import Session
+from pydantic import BaseModel
+
+from .database import get_db
+from .models import Booking, Event
+from .auth import get_current_user
+
+router = APIRouter(
+    prefix="/api/bookings",
+    tags=["Bookings"]
+)
+
+
+class BookingCreate(BaseModel):
+    event_id: int
+    tickets: int
+
+
+@router.post("/", status_code=201)
+def create_booking(
+    booking_data: BookingCreate,
+    db: Session = Depends(get_db),
+    current_user=Depends(get_current_user)
+):
+    if booking_data.tickets <= 0:
+        raise HTTPException(
+            status_code=400,
+            detail="Tickets must be greater than zero"
+        )
+
+    event = db.query(Event).filter(
+        Event.id == booking_data.event_id
+    ).first()
+
+    if not event:
+        raise HTTPException(
+            status_code=404,
+            detail="Event not found"
+        )
+
+    if event.available_seats < booking_data.tickets:
+        raise HTTPException(
+            status_code=400,
+            detail="Not enough seats available"
+        )
+
+    total_price = event.ticket_price * booking_data.tickets
+
+    booking = Booking(
+        user_id=current_user.id,
+        event_id=event.id,
+        tickets=booking_data.tickets,
+        total_price=total_price,
+        ticket_price_at_booking=event.ticket_price,
+        status="confirmed"
+    )
+
+    event.available_seats -= booking_data.tickets
+
+    db.add(booking)
+    db.commit()
+    db.refresh(booking)
+
+    return {
+        "id": booking.id,
+        "event_id": booking.event_id,
+        "tickets": booking.tickets,
+        "total_price": booking.total_price,
+        "status": booking.status
+    }

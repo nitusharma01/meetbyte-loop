@@ -5,6 +5,8 @@ from pydantic import BaseModel
 from .database import get_db
 from .models import Booking, Event
 from .auth import get_current_user
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
 router = APIRouter(
     prefix="/api/bookings",
@@ -38,6 +40,22 @@ def create_booking(
             status_code=404,
             detail="Event not found"
         )
+    current_time = datetime.now(ZoneInfo("Asia/Kolkata"))
+
+    event_date = event.date_time
+
+    if event_date.tzinfo is None:
+        event_date = event_date.replace(
+            tzinfo=ZoneInfo("Asia/Kolkata")
+        )
+
+    if event_date <= current_time:
+        raise HTTPException(
+            status_code=400,
+            detail="This event has expired. Booking is closed."
+        )
+
+    
 
     if event.available_seats < booking_data.tickets:
         raise HTTPException(

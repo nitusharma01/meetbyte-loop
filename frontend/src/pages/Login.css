@@ -44,6 +44,38 @@
   margin-bottom: 28px;
 }
 
+/* User / Admin Selection */
+.login-role-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.auth-card .login-role-options button {
+  padding: 13px 10px;
+  background: #F0F5F2;
+  color: #536B62;
+  border: 1px solid #D6E8DF;
+  border-radius: 12px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 700;
+  transition: var(--transition);
+}
+
+.auth-card .login-role-options button.active {
+  background: var(--teal);
+  color: var(--lime);
+  border-color: var(--teal);
+  box-shadow: 0 6px 16px rgba(0, 89, 77, 0.15);
+}
+
+.auth-card .login-role-options button:hover {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
 /* Form */
 .auth-card form {
   display: flex;
@@ -80,8 +112,8 @@
   color: #A0AEA7;
 }
 
-/* Login Button */
-.auth-card button {
+/* Main Login Button */
+.auth-card form > button[type="submit"] {
   padding: 15px;
   background: var(--teal);
   color: #FFFFFF;
@@ -93,7 +125,7 @@
   transition: var(--transition);
 }
 
-.auth-card button:hover {
+.auth-card form > button[type="submit"]:hover {
   background: var(--green);
   color: var(--lime);
   transform: translateY(-3px);
@@ -143,5 +175,9 @@
   .auth-card input,
   .auth-card button {
     transition: none;
+  }
+
+  .auth-card button:hover {
+    transform: none;
   }
 }

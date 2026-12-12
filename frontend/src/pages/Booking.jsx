@@ -53,13 +53,19 @@ function Booking() {
   if (error && !event) return <h2>{error}</h2>;
   if (!event) return <h2>Event not found.</h2>;
 
+  
+  const isExpired = new Date(event.date_time) <= new Date();
   const totalPrice = event.ticket_price * tickets;
 
   return (
     <div className="booking-page">
       <h1>Book Your Tickets</h1>
 
-      <h2>{event.name}</h2>
+      {isExpired && (
+  <p className="expired-message">
+    This event has expired. Booking is closed.
+  </p>
+)}
       <p>Venue: {event.venue}</p>
       <p>Available Seats: {event.available_seats}</p>
       <p>
@@ -84,6 +90,7 @@ function Booking() {
       <button
         onClick={handleBooking}
         disabled={
+          isExpired ||
           booking ||
           tickets < 1 ||
           tickets > event.available_seats ||

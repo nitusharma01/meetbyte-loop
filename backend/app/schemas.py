@@ -1,6 +1,6 @@
 from pydantic import BaseModel, EmailStr
 from datetime import datetime
-from pydantic import BaseModel
+from typing import Literal
 
 
 class UserRegister(BaseModel):
@@ -8,9 +8,16 @@ class UserRegister(BaseModel):
     email: EmailStr
     password: str
 
+class AdminRegister(BaseModel):
+    username: str
+    email: EmailStr
+    password: str
+    invite_code: str
+
 class UserLogin(BaseModel):
     email: EmailStr
-    password: str  
+    password: str
+    role: Literal["user", "admin"]
 
 class EventCreate(BaseModel):
     event_code: str

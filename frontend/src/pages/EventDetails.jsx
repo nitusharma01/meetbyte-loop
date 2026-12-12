@@ -1,14 +1,38 @@
+import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
-import events from "../data/events";
+import api from "../services/api";
 import "./EventDetails.css";
 
 function EventDetails() {
   const { id } = useParams();
 
-  const event = events.find((item) => item.id === Number(id));
+  const [event, setEvent] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  if (!event) {
-    return <h2 className="event-not-found">Event not found!</h2>;
+  useEffect(() => {
+    async function fetchEvent() {
+      try {
+        const response = await api.get(`/events/${id}`);
+        setEvent(response.data);
+      } catch (err) {
+        setError(
+          err.response?.data?.detail || "Unable to load event details."
+        );
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchEvent();
+  }, [id]);
+
+  if (loading) {
+    return <h2>Loading event details...</h2>;
+  }
+
+  if (error) {
+    return <h2 className="event-not-found">{error}</h2>;
   }
 
   const formattedDate = new Date(event.date_time).toLocaleString("en-IN", {

@@ -5,23 +5,22 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import EventDetails from "./pages/EventDetails";
 import Register from "./pages/Register";
+import Login from "./pages/Login";
+import { AuthProvider } from "./context/AuthContext";
+import ProtectedRoute from "./components/ProtectedRoute";
+import Booking from "./pages/Booking";
+import MyBookings from "./pages/MyBookings";
+import AdminDashboard from "./pages/AdminDashboard";
 
 
 
 
 
 
-function Login() {
-  return <h1>Welcome Back</h1>;
-}
 
-function MyBookings() {
-  return <h1>My Bookings</h1>;
-}
 
-function AdminDashboard() {
-  return <h1>Admin Dashboard</h1>;
-}
+
+
 
 function EventForm() {
   return <h1>Add / Edit Event</h1>;
@@ -29,20 +28,44 @@ function EventForm() {
 
 function App() {
   return (
-    <BrowserRouter>
-      <Navbar />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/events" element={<Events />} />
-        <Route path="/events/:id" element={<EventDetails />} />
-        <Route path="/register" element={<Register />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/my-bookings" element={<MyBookings />} />
-        <Route path="/admin" element={<AdminDashboard />} />
-        <Route path="/admin/event-form" element={<EventForm />} />
-      </Routes>
-      <Footer />
-    </BrowserRouter>
+     <AuthProvider>
+      <BrowserRouter>
+        <Navbar />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/events" element={<Events />} />
+          <Route path="/events/:id" element={<EventDetails />} />
+          <Route
+  path="/events/:id/book"
+  element={
+    <ProtectedRoute>
+      <Booking />
+    </ProtectedRoute>
+  }
+/>
+          <Route path="/register" element={<Register />} />
+          <Route path="/login" element={<Login />} />
+<Route
+  path="/my-bookings"
+  element={
+    <ProtectedRoute>
+      <MyBookings />
+    </ProtectedRoute>
+  }
+/>
+<Route
+  path="/admin"
+  element={
+    <ProtectedRoute adminOnly={true}>
+      <AdminDashboard />
+    </ProtectedRoute>
+  }
+/>
+          <Route path="/admin/event-form" element={<EventForm />} />
+        </Routes>
+        <Footer />
+      </BrowserRouter>
+     </AuthProvider>
   );
 }
 

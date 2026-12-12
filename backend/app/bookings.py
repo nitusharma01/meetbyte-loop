@@ -70,6 +70,34 @@ def create_booking(
         "status": booking.status
     }
 
+@router.get("/")
+def get_my_bookings(
+    db: Session = Depends(get_db),
+    current_user=Depends(get_current_user)
+):
+    bookings = (
+        db.query(Booking, Event)
+        .join(Event, Booking.event_id == Event.id)
+        .filter(Booking.user_id == current_user.id)
+        .all()
+    )
+
+    return [
+        {
+            "id": booking.id,
+            "event_id": event.id,
+            "event_name": event.name,
+            "category": event.category,
+            "venue": event.venue,
+            "date_time": event.date_time,
+            "tickets": booking.tickets,
+            "total_price": booking.total_price,
+            "status": booking.status
+        }
+        for booking, event in bookings
+    ]
+
+
 @router.delete("/{booking_id}")
 def cancel_booking(
     booking_id: int,

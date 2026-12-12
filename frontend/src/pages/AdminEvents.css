@@ -1,0 +1,95 @@
+/* Main container */
+.admin-events {
+  margin-top: 40px;
+}
+
+/* Section headings */
+.admin-events h2 {
+  font-size: 24px;
+  color: #0f172a;
+  margin-bottom: 20px;
+}
+
+/* Add Event Form */
+.event-form {
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.event-form input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  outline: none;
+}
+
+.event-form input:focus {
+  border-color: #16a34a;
+}
+
+.event-form button {
+  background: #16a34a;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  grid-column: span 2;
+}
+
+.event-form button:hover {
+  background: #15803d;
+}
+
+/* Events Grid */
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+/* Event Card */
+.admin-event-card {
+  background: white;
+  padding: 22px;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+  transition: 0.3s;
+}
+
+.admin-event-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+
+.admin-event-card h3 {
+  color: #0f172a;
+  font-size: 19px;
+  margin-bottom: 15px;
+}
+
+.admin-event-card p {
+  color: #64748b;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 650px) {
+  .event-form,
+  .events-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .event-form button {
+    grid-column: span 1;
+  }
+}

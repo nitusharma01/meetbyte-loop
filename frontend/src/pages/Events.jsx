@@ -1,17 +1,40 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import EventCard from "../components/EventCard";
-import events from "../data/events";
+import api from "../services/api";
 import "./Events.css";
 
 function Events() {
   const [search, setSearch] = useState("");
-  const [searchParams] = useSearchParams();
+  const [events, setEvents] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  const [searchParams, setSearchParams] = useSearchParams();
 
   const selectedCategory = searchParams.get("category") || "";
 
-  const categories = [...new Set(events.map((event) => event.category))];
+  // Fetch events from backend
+  useEffect(() => {
+    async function fetchEvents() {
+      try {
+        const response = await api.get("/events/");
+        setEvents(response.data);
+      } catch (err) {
+        setError("Unable to load events. Please try again.");
+      } finally {
+        setLoading(false);
+      }
+    }
 
+    fetchEvents();
+  }, []);
+
+  const categories = [
+    ...new Set(events.map((event) => event.category)),
+  ];
+
+  // Search and category filtering
   const filteredEvents = events.filter((event) => {
     const matchesSearch =
       event.name.toLowerCase().includes(search.toLowerCase()) ||
@@ -42,14 +65,10 @@ function Events() {
           value={selectedCategory}
           onChange={(e) => {
             const category = e.target.value;
-            window.history.replaceState(
-              {},
-              "",
-              category
-                ? `/events?category=${encodeURIComponent(category)}`
-                : "/events"
+
+            setSearchParams(
+              category ? { category } : {}
             );
-            window.dispatchEvent(new PopStateEvent("popstate"));
           }}
         >
           <option value="">All Categories</option>
@@ -63,7 +82,11 @@ function Events() {
       </div>
 
       <div className="events-grid">
-        {filteredEvents.length > 0 ? (
+        {loading ? (
+          <p>Loading events...</p>
+        ) : error ? (
+          <p className="no-events">{error}</p>
+        ) : filteredEvents.length > 0 ? (
           filteredEvents.map((event) => (
             <EventCard key={event.id} event={event} />
           ))

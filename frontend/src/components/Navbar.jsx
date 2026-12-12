@@ -1,7 +1,10 @@
 import { Link } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 import "./Navbar.css";
 
 function Navbar() {
+  const { isLoggedIn, isAdmin, logout } = useAuth();
+
   return (
     <nav className="navbar">
       <Link to="/" className="logo">
@@ -11,12 +14,23 @@ function Navbar() {
       <div className="nav-links">
         <Link to="/">Home</Link>
         <Link to="/events">Events</Link>
-        <Link to="/my-bookings">My Bookings</Link>
+
+        {isLoggedIn && <Link to="/my-bookings">My Bookings</Link>}
+
+        {isAdmin && <Link to="/admin">Admin Dashboard</Link>}
       </div>
 
       <div className="nav-actions">
-        <Link to="/login" className="login-link">Login</Link>
-        <Link to="/register" className="register-btn">Get Started</Link>
+        {isLoggedIn ? (
+          <button className="register-btn" onClick={logout}>
+            Logout
+          </button>
+        ) : (
+          <>
+            <Link to="/login" className="login-link">Login</Link>
+            <Link to="/register" className="register-btn">Get Started</Link>
+          </>
+        )}
       </div>
     </nav>
   );

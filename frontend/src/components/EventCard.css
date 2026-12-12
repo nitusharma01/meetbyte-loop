@@ -1,59 +1,126 @@
+/* Event Card */
 .event-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
+  position: relative;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 22px;
   overflow: hidden;
-  transition: 0.3s;
+  box-shadow: 0 8px 25px rgba(0, 76, 66, 0.06);
+  transition: var(--transition);
 }
 
 .event-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 25px rgba(15, 23, 42, 0.08);
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 76, 66, 0.13);
+  border-color: #B8D8CA;
 }
 
+/* Category Label */
 .event-card-category {
-  background: #dcfce7;
-  color: #15803d;
-  padding: 12px 18px;
-  font-size: 13px;
-  font-weight: 600;
+  padding: 13px 20px;
+  background: #E8E5FF;
+  color: #5B45A5;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
 }
 
+/* Different category colors */
+.event-card:nth-child(2) .event-card-category {
+  background: #DDF3E5;
+  color: #26734D;
+}
+
+.event-card:nth-child(3) .event-card-category {
+  background: #DDEEFF;
+  color: #28649B;
+}
+
+/* Card Content */
 .event-card-content {
-  padding: 20px;
+  padding: 25px 22px;
 }
 
 .event-card-content h3 {
-  color: #0f172a;
-  margin-bottom: 15px;
+  color: var(--green);
+  font-family: var(--font-ui);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.5;
+  margin-bottom: 18px;
 }
 
 .event-card-content p {
-  color: #64748b;
-  font-size: 14px;
-  margin-bottom: 12px;
+  color: #718078;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 13px;
 }
 
+/* Bottom Section */
 .event-card-bottom {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 22px;
+  gap: 12px;
+  margin-top: 25px;
+  padding-top: 18px;
+  border-top: 1px solid #EDF2EF;
 }
 
 .event-card-bottom h3 {
-  color: #16a34a;
+  color: var(--teal);
+  font-family: var(--font-ui);
+  font-size: 21px;
+  font-weight: 700;
   margin: 0;
 }
 
+/* Details Button */
 .details-btn {
-  background: #0f172a;
-  color: white;
-  padding: 10px 15px;
-  border-radius: 6px;
-  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 17px;
+  background: var(--teal);
+  color: var(--white);
+  border-radius: 30px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  transition: var(--transition);
+  white-space: nowrap;
 }
 
 .details-btn:hover {
-  background: #16a34a;
+  background: var(--green);
+  color: var(--lime);
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(0, 89, 77, 0.18);
 }
+
+/* Mobile */
+@media (max-width: 500px) {
+  .event-card-content {
+    padding: 20px;
+  }
+
+  .event-card-content h3 {
+    font-size: 17px;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .event-card,
+  .details-btn {
+    transition: none;
+  }
+
+  .event-card:hover,
+  .details-btn:hover {
+    transform: none;
+  }
+}
+

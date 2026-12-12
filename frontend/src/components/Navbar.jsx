@@ -7,28 +7,41 @@ function Navbar() {
 
   return (
     <nav className="navbar">
+      {/* Brand Logo */}
       <Link to="/" className="logo">
         Meetbyte<span>Loop</span>
+        <span className="logo-dot">.</span>
       </Link>
 
+      {/* Navigation Links */}
       <div className="nav-links">
         <Link to="/">Home</Link>
         <Link to="/events">Events</Link>
 
-        {isLoggedIn && <Link to="/my-bookings">My Bookings</Link>}
+        {isLoggedIn && (
+          <Link to="/my-bookings">My Bookings</Link>
+        )}
 
-        {isAdmin && <Link to="/admin">Admin Dashboard</Link>}
+        {isAdmin && (
+          <Link to="/admin">Admin Dashboard</Link>
+        )}
       </div>
 
+      {/* Authentication Actions */}
       <div className="nav-actions">
         {isLoggedIn ? (
-          <button className="register-btn" onClick={logout}>
-            Logout
+          <button className="nav-cta" onClick={logout}>
+            Logout <span>↗</span>
           </button>
         ) : (
           <>
-            <Link to="/login" className="login-link">Login</Link>
-            <Link to="/register" className="register-btn">Get Started</Link>
+            <Link to="/login" className="login-link">
+              Login
+            </Link>
+
+            <Link to="/register" className="nav-cta">
+              Get Started <span>↗</span>
+            </Link>
           </>
         )}
       </div>
@@ -37,3 +50,4 @@ function Navbar() {
 }
 
 export default Navbar;
+

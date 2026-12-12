@@ -1,90 +1,176 @@
+/* MY BOOKINGS PAGE */
 .my-bookings-page {
-  max-width: 1100px;
-  margin: 50px auto;
-  padding: 20px;
+  max-width: 1150px;
+  min-height: 75vh;
+  margin: 0 auto;
+  padding: 75px 30px;
+  background: var(--white);
 }
 
 .my-bookings-page h1 {
-  font-size: 32px;
-  color: #0f172a;
-  margin-bottom: 30px;
+  font-family: var(--font-heading);
+  font-size: 44px;
+  font-weight: 400;
+  color: var(--green);
+  margin-bottom: 35px;
 }
 
+/* Empty State */
 .my-bookings-page > p {
-  color: #64748b;
-  font-size: 17px;
+  padding: 35px;
+  background: var(--mint);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  color: #64776E;
+  font-size: 15px;
+  text-align: center;
 }
 
+/* Booking Card */
 .booking-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  padding: 25px;
-  margin-bottom: 22px;
-  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.05);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+  padding: 30px;
+  margin-bottom: 25px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0, 76, 66, 0.06);
+  transition: var(--transition);
 }
 
 .booking-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.09);
+  transform: translateY(-5px);
+  box-shadow: 0 18px 40px rgba(0, 76, 66, 0.11);
 }
 
 .booking-card h2 {
-  color: #0f172a;
+  color: var(--green);
+  font-family: var(--font-ui);
   font-size: 22px;
-  margin-bottom: 18px;
+  font-weight: 700;
+  margin-bottom: 22px;
 }
 
 .booking-card p {
-  color: #475569;
-  font-size: 15px;
+  color: #718078;
+  font-size: 14px;
+  line-height: 1.7;
   margin-bottom: 12px;
 }
 
 .booking-card p:last-of-type {
-  font-weight: 600;
-  color: #0f172a;
+  color: var(--teal);
+  font-weight: 700;
 }
 
+/* Cancellation Button */
 .cancel-booking-btn {
-  margin-top: 12px;
-  padding: 11px 20px;
-  background: #fee2e2;
-  color: #dc2626;
-  border: 1px solid #fecaca;
-  border-radius: 8px;
-  font-weight: 600;
-  transition: 0.2s ease;
+  margin-top: 15px;
+  padding: 12px 22px;
+  background: #FFF0F0;
+  color: #C0392B;
+  border: 1px solid #FFD4D4;
+  border-radius: 30px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 700;
+  transition: var(--transition);
 }
 
 .cancel-booking-btn:hover:not(:disabled) {
-  background: #dc2626;
-  color: #ffffff;
+  background: #C0392B;
+  color: var(--white);
+  transform: translateY(-2px);
 }
 
 .cancel-booking-btn:disabled {
-  background: #dcfce7;
-  color: #15803d;
-  border-color: #bbf7d0;
+  background: #E4F8EB;
+  color: #26734D;
+  border-color: #C5EAD1;
   cursor: not-allowed;
 }
 
+/* Responsive */
 @media (max-width: 600px) {
   .my-bookings-page {
-    margin: 25px auto;
-    padding: 15px;
+    padding: 50px 18px;
   }
 
   .my-bookings-page h1 {
-    font-size: 26px;
+    font-size: 34px;
   }
 
   .booking-card {
-    padding: 18px;
+    padding: 22px;
   }
 
   .booking-card h2 {
-    font-size: 20px;
+    font-size: 19px;
   }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .booking-card,
+  .cancel-booking-btn {
+    transition: none;
+  }
+
+  .booking-card:hover,
+  .cancel-booking-btn:hover {
+    transform: none;
+  }
+}
+
+
+/* More Color and Visual Contrast */
+
+.my-bookings-page {
+  background: transparent;
+  border-radius: 24px;
+  padding: 55px 35px;
+}
+
+.my-bookings-page h1 {
+  color: #004C42;
+  border-left: 6px solid #D5FF70;
+  padding-left: 18px;
+}
+
+.booking-card {
+  background: #FFFFFF;
+  border-left: 6px solid #00594D;
+}
+
+/* Alternate card colors */
+.booking-card:nth-child(even) {
+  background: #F0F5FF;
+  border-left-color: #6479C8;
+}
+
+.booking-card:nth-child(3n) {
+  background: #FFF8E9;
+  border-left-color: #D49A36;
+}
+
+/* Event title */
+.booking-card h2 {
+  color: #00594D;
+}
+
+/* Booking information */
+.booking-card p {
+  color: #536B62;
+}
+
+/* Cancel button */
+.cancel-booking-btn {
+  background: #FFE5E5;
+  color: #C0392B;
+  border-color: #FFCACA;
+}
+
+.cancel-booking-btn:disabled {
+  background: #DDF3E5;
+  color: #26734D;
 }

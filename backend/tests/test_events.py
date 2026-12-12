@@ -1,29 +1,39 @@
+
 import uuid
+import os
 from fastapi.testclient import TestClient
 from app.main import app
-import uuid
+
 client = TestClient(app)
 
 
 def get_auth_headers():
-    email = f"event_test_{uuid.uuid4().hex[:8]}@gmail.com"
+    unique_id = uuid.uuid4().hex[:8]
+    email = f"event_admin_{unique_id}@gmail.com"
+    password = "Test@123"
 
-    client.post(
-        "/api/auth/register",
+    register = client.post(
+        "/api/auth/admin-register",
         json={
-            "username": "EventTester",
+            "username": "EventAdmin",
             "email": email,
-            "password": "Test@123"
+            "password": password,
+            "invite_code": os.getenv("ADMIN_INVITE_CODE")
         }
     )
+
+    assert register.status_code == 201, register.json()
 
     response = client.post(
         "/api/auth/login",
         json={
             "email": email,
-            "password": "Test@123"
+            "password": password,
+            "role": "admin"
         }
     )
+
+    assert response.status_code == 200, response.json()
 
     token = response.json()["access_token"]
 
@@ -32,13 +42,14 @@ def get_auth_headers():
 
 def test_create_event():
     headers = get_auth_headers()
+    unique_id = uuid.uuid4().hex[:8]
 
     response = client.post(
         "/api/events/",
         headers=headers,
         json={
-            "event_code": f"EVT{uuid.uuid4().hex[:8]}",
-            "name": "Python Workshop",
+            "event_code": f"EVT{unique_id}",
+            "name": f"Python Workshop {unique_id}",
             "venue": "Ahmedabad",
             "category": "Technology",
             "date_time": "2027-01-15T10:00:00",
@@ -51,22 +62,21 @@ def test_create_event():
 
 
 def test_get_events():
-    headers = get_auth_headers()
-
-    response = client.get("/api/events/", headers=headers)
+    response = client.get("/api/events/")
 
     assert response.status_code == 200
 
 
 def test_update_event():
     headers = get_auth_headers()
+    unique_id = uuid.uuid4().hex[:8]
 
     create_response = client.post(
         "/api/events/",
         headers=headers,
         json={
-            "event_code": f"EVT{uuid.uuid4().hex[:8]}",
-            "name": "Python Workshop",
+            "event_code": f"EVT{unique_id}",
+            "name": f"Python Workshop {unique_id}",
             "venue": "Ahmedabad",
             "category": "Technology",
             "date_time": "2027-01-15T10:00:00",
@@ -75,13 +85,14 @@ def test_update_event():
         }
     )
 
+    assert create_response.status_code == 201
     event_id = create_response.json()["id"]
 
     response = client.put(
         f"/api/events/{event_id}",
         headers=headers,
         json={
-            "name": "Advanced Python Workshop",
+            "name": f"Advanced Python Workshop {unique_id}",
             "venue": "Vadodara",
             "category": "Technology",
             "date_time": "2027-01-20T10:00:00",
@@ -95,13 +106,14 @@ def test_update_event():
 
 def test_delete_event():
     headers = get_auth_headers()
+    unique_id = uuid.uuid4().hex[:8]
 
     create_response = client.post(
         "/api/events/",
         headers=headers,
         json={
-            "event_code": f"EVT{uuid.uuid4().hex[:8]}",
-            "name": "Delete Test Event",
+            "event_code": f"EVT{unique_id}",
+            "name": f"Delete Test Event {unique_id}",
             "venue": "Ahmedabad",
             "category": "Technology",
             "date_time": "2027-01-15T10:00:00",
@@ -110,6 +122,7 @@ def test_delete_event():
         }
     )
 
+    assert create_response.status_code == 201
     event_id = create_response.json()["id"]
 
     response = client.delete(
@@ -119,50 +132,32 @@ def test_delete_event():
 
     assert response.status_code == 204
 
-def test_search_event_by_name():
-    headers = get_auth_headers()
 
-    response = client.get(
-        "/api/events/?name=Python",
-        headers=headers
-    )
+def test_search_event_by_name():
+    response = client.get("/api/events/?name=Python")
 
     assert response.status_code == 200
     assert isinstance(response.json(), list)
 
 
 def test_filter_event_by_category():
-    headers = get_auth_headers()
-
-    response = client.get(
-        "/api/events/?category=Technology",
-        headers=headers
-    )
+    response = client.get("/api/events/?category=Technology")
 
     assert response.status_code == 200
     assert isinstance(response.json(), list)
 
 
 def test_filter_event_by_venue():
-    headers = get_auth_headers()
-
-    response = client.get(
-        "/api/events/?venue=Ahmedabad",
-        headers=headers
-    )
+    response = client.get("/api/events/?venue=Ahmedabad")
 
     assert response.status_code == 200
     assert isinstance(response.json(), list)
 
 
 def test_search_event_by_name_not_found():
-    headers = get_auth_headers()
-
-    response = client.get(
-        "/api/events/?name=NoSuchEvent123",
-        headers=headers
-    )
+    response = client.get("/api/events/?name=NoSuchEvent123")
 
     assert response.status_code == 200
     assert response.json() == []
+
 

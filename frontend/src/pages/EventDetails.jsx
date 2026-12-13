@@ -1,7 +1,7 @@
+import "../css/EventDetails.css";
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import api from "../services/api";
-import "./EventDetails.css";
 
 function EventDetails() {
   const { id } = useParams();

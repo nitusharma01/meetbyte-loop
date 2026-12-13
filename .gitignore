@@ -19,11 +19,11 @@ dist/
 # VS Code
 .vscode/
 
+# Test coverage
+.coverage
+htmlcov/
 
-# venv/
-# __pycache__/
-# .pytest_cache/
-# *.db
-# .env
-# .env.*
-# !.env.example
+# Logs
+*.log
+
+

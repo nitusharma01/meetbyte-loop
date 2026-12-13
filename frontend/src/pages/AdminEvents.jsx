@@ -1,6 +1,6 @@
+import "../css/AdminEvents.css";
 import { useEffect, useState } from "react";
 import api from "../services/api";
-import "./AdminEvents.css";
 
 function AdminEvents({ onStatsChange }) {
   const [events, setEvents] = useState([]);

@@ -1,5 +1,5 @@
+import "../css/Categories.css";
 import { Link } from "react-router-dom";
-import "./Categories.css";
 
 const categories = [
   { name: "AI & Machine Learning", icon: "🤖" },

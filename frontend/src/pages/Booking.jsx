@@ -1,7 +1,7 @@
+import "../css/Booking.css";
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import api from "../services/api";
-import "./Booking.css";
 
 function Booking() {
   const { id } = useParams();

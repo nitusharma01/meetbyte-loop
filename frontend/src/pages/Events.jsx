@@ -1,8 +1,8 @@
+import "../css/Events.css";
 import { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import EventCard from "../components/EventCard";
 import api from "../services/api";
-import "./Events.css";
 
 function Events() {
   const [search, setSearch] = useState("");

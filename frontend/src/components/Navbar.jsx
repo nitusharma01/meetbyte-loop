@@ -1,6 +1,6 @@
+import "../css/Navbar.css";
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import "./Navbar.css";
 
 function Navbar() {
   const { isLoggedIn, isAdmin, user, logout } = useAuth();

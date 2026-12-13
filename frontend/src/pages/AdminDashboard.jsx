@@ -1,6 +1,7 @@
+import "../css/AdminDashboard.css";
 import { useEffect, useState } from "react";
 import api from "../services/api";
-import "./AdminDashboard.css";
+
 import AdminEvents from "./AdminEvents";
 
 function AdminDashboard() {

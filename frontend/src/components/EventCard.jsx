@@ -1,5 +1,5 @@
+import "../css/EventCard.css";
 import { Link } from "react-router-dom";
-import "./EventCard.css";
 
 function EventCard({ event }) {
   const formattedDate = new Date(event.date_time).toLocaleDateString(

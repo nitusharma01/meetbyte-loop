@@ -27,7 +27,6 @@ def get_admin_stats(
         "total_events": total_events,
         "total_bookings": total_bookings
     }
-
 @router.get("/bookings")
 def get_all_bookings(
     db: Session = Depends(get_db),
@@ -39,13 +38,14 @@ def get_all_bookings(
             User.username,
             User.email,
             Event.name.label("event_name"),
+            Booking.event_id,
             Booking.tickets,
             Booking.total_price,
             Booking.status,
             Booking.booked_at
         )
         .join(User, Booking.user_id == User.id)
-        .join(Event, Booking.event_id == Event.id)
+        .outerjoin(Event, Booking.event_id == Event.id)
         .order_by(Booking.booked_at.desc())
         .all()
     )
@@ -55,7 +55,7 @@ def get_all_bookings(
             "booking_id": b.id,
             "username": b.username,
             "email": b.email,
-            "event_name": b.event_name,
+            "event_name": b.event_name or f"Deleted Event (ID: {b.event_id})",
             "tickets": b.tickets,
             "total_price": b.total_price,
             "status": b.status,

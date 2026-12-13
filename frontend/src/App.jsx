@@ -1,3 +1,4 @@
+import "./css/App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
 import Events from "./pages/Events";
@@ -11,7 +12,6 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import Booking from "./pages/Booking";
 import MyBookings from "./pages/MyBookings";
 import AdminDashboard from "./pages/AdminDashboard";
-import "./App.css";
 
 function EventForm() {
   return <h1>Add / Edit Event</h1>;

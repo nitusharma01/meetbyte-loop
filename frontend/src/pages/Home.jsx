@@ -1,8 +1,8 @@
+import "../css/Home.css";
 import { Link } from "react-router-dom";
 import Categories from "../components/Categories";
 import EventCard from "../components/EventCard";
 import events from "../data/events";
-import "./Home.css";
 
 function Home() {
   return (

@@ -226,9 +226,6 @@ All booking endpoints require user authentication.
 ### Home Page
 ![Home Page](screenshots/Home.png)
 
-### Events
-![Events](screenshots/Events.png)
-
 ### Login
 ![Login](screenshots/Login.png)
 

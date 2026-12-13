@@ -4,6 +4,12 @@
 **AI Tool:** ChatGPT (OpenAI)  
 **Purpose:** Development guidance, technical problem-solving, testing support, and project documentation.
 
+## ChatGPT Conversation History
+
+The ChatGPT conversation related to the MeetbyteLoop project can be accessed using the link below:
+
+**[View ChatGPT Conversation History](https://chatgpt.com/share/6b1eaabb-d4cc-83ee-8c74-3cfd9edba7fa)**
+
 ---
 
 ## 1. Project Planning and Requirement Understanding
@@ -109,5 +115,7 @@ The developer remained responsible for:
 ChatGPT helped make the development process more structured by explaining technical concepts, breaking down complex tasks, and supporting debugging and testing.
 
 The most useful aspect was the interactive problem-solving workflow: errors and doubts were discussed as they occurred, allowing the developer to understand the implementation instead of simply copying code.
+
+---
 
 **Note:** This document is an AI-assisted development session summary, not a complete exported ChatGPT conversation transcript. The original conversation export may be added when available.

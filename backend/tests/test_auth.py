@@ -1,4 +1,3 @@
-
 from fastapi.testclient import TestClient
 from app.main import app
 from app.database import SessionLocal
@@ -7,16 +6,31 @@ import uuid
 
 client = TestClient(app)
 
+
+def create_test_user():
+    user_data = {
+        "username": "TestUser",
+        "email": f"test_{uuid.uuid4().hex}@gmail.com",
+        "password": "Test@123"
+    }
+
+    response = client.post("/api/auth/register", json=user_data)
+
+    assert response.status_code == 201
+
+    return user_data
+
+
 # Registration Tests
+
 def test_register_user():
-    response = client.post(
-        "/api/auth/register",
-        json={
-            "username": "Nitu",
-            "email": f"nitu_{uuid.uuid4().hex}@gmail.com",
-            "password": "Test@123"
-        }
-    )
+    user_data = {
+        "username": "Nitu",
+        "email": f"nitu_{uuid.uuid4().hex}@gmail.com",
+        "password": "Test@123"
+    }
+
+    response = client.post("/api/auth/register", json=user_data)
 
     assert response.status_code == 201
 
@@ -36,15 +50,17 @@ def test_register_duplicate_email():
 
 
 def test_password_is_hashed():
+    user_data = create_test_user()
+
     db = SessionLocal()
 
     try:
         user = db.query(User).filter(
-            User.email == "nitu_final@gmail.com"
+            User.email == user_data["email"]
         ).first()
 
         assert user is not None
-        assert user.password != "Test@123"
+        assert user.password != user_data["password"]
 
     finally:
         db.close()
@@ -60,12 +76,15 @@ def test_register_missing_fields():
 
 
 # Login Tests
+
 def test_login_success():
+    user_data = create_test_user()
+
     response = client.post(
         "/api/auth/login",
         json={
-            "email": "nitu_final@gmail.com",
-            "password": "Test@123",
+            "email": user_data["email"],
+            "password": user_data["password"],
             "role": "user"
         }
     )
@@ -75,10 +94,12 @@ def test_login_success():
 
 
 def test_login_wrong_password():
+    user_data = create_test_user()
+
     response = client.post(
         "/api/auth/login",
         json={
-            "email": "nitu_new@gmail.com",
+            "email": user_data["email"],
             "password": "Wrong@123",
             "role": "user"
         }
@@ -91,11 +112,10 @@ def test_login_user_not_found():
     response = client.post(
         "/api/auth/login",
         json={
-            "email": "unknown_user@gmail.com",
+            "email": f"unknown_{uuid.uuid4().hex}@gmail.com",
             "password": "Test@123",
             "role": "user"
         }
     )
 
     assert response.status_code == 401
-

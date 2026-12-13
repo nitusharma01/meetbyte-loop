@@ -8,7 +8,7 @@ function Home() {
   return (
     <>
       {/* Premium Hero Section */}
-      <section className="hero">
+      <section className="hero relative">
         <div className="hero-glow hero-glow-one"></div>
         <div className="hero-glow hero-glow-two"></div>
 
